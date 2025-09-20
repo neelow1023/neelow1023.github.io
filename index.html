@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICKY的个人主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #FF6B6B;
+            --accent-color: #FFD166;
+            --light-yellow: #FFF9C4;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --card-bg: #ffffff;
+            --blue-square: #4285F4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234caf50' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3e8e41 100%);
+            color: white;
+            padding: 2em 0 3em;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1em;
+        }
+        
+        .avatar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background-color: #fff;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .avatar.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .avatar:hover {
+            transform: rotate(10deg) scale(1.05);
+        }
+        
+        .avatar i {
+            font-size: 90px;
+            color: white;
+        }
+        
+        h1 {
+            margin-bottom: 0.5em;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        h1.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tagline {
+            font-style: italic;
+            margin-bottom: 1em;
+            opacity: 0.9;
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 1em auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out 0.2s;
+        }
+        
+        .tagline.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 3em;
+            padding: 0 1.5em;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5em;
+            margin-bottom: 2.5em;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .card.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            transition: height 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .card:hover::before {
+            height: 8px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2em;
+            padding-bottom: 0.5em;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            font-size: 1.9rem;
+        }
+        
+        .bio p {
+            margin-bottom: 1.2em;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        
+        .duck-icon {
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        #contact p {
+            margin-bottom: 1.5em;
+            display: flex;
+            align-items: center;
+            font-size: 1.15rem;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            margin-right: 15px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        #contact p:hover .contact-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--secondary-color);
+        }
+        
+        a:hover::after {
+            width: 100%;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5em;
+            margin-top: 2.5em;
+            justify-content: center;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3e8e41 100%);
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.6rem;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #FF4B4B 100%);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+            text-decoration: none;
+        }
+        
+        .social-links a:hover::after {
+            display: none;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3e8e41 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5em 0;
+            margin-top: 3em;
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .floating-duck {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            animation: float 3s ease-in-out infinite;
+            z-index: 99;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        .floating-duck:hover {
+            transform: scale(1.2) rotate(15deg);
+            animation: float 1s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .special-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            transition: all 0.5s ease;
+            display: inline-block;
+        }
+        
+        .special-text:hover {
+            transform: scale(1.05);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 1.5em;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, var(--light-yellow), var(--accent-color));
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .skill-tag.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-tag:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .skill-tag i {
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-tag:hover i {
+            transform: scale(1.2);
+        }
+        
+        .duck-divider {
+            text-align: center;
+            margin: 2em 0;
+            font-size: 2rem;
+            color: var(--accent-color);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease;
+        }
+        
+        .duck-divider.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .duck-divider i {
+            margin: 0 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .duck-divider:hover i {
+            transform: rotate(20deg) scale(1.2);
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .avatar {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .avatar i {
+                font-size: 70px;
+            }
+            
+            .card {
+                padding: 2em;
+            }
+            
+            .floating-duck {
+                font-size: 2.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+        }
+        
+        .inspiration-section {
+            background-color: var(--light-yellow);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.5em;
+            border-radius: 0 15px 15px 0;
+            margin: 2em 0;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .inspiration-section.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .inspiration-section:hover {
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .inspiration-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .inspiration-section h3 i {
+            color: var(--accent-color);
+            transition: transform 0.5s ease;
+        }
+        
+        .inspiration-section:hover h3 i {
+            transform: rotate(15deg) scale(1.2);
+        }
+        
+        /* 蓝色正方形问号样式 */
+        .blue-square {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 250px;
+            height: 250px;
+            background-color: var(--blue-square);
+            margin: 25px auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(66, 133, 244, 0.4);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: scale(0.9) rotate(-5deg);
+            font-size: 8rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .blue-square.animated {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+        
+        .blue-square:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 12px 25px rgba(66, 133, 244, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 id="main-title">VICKY</h1>
+            <p class="tagline" id="main-tagline">自由插画师 · 小刘鸭爱好者 · 用画笔创造美好世界</p>
+            
+            <div class="avatar-container">
+                <div class="avatar" id="main-avatar">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card bio" id="about">
+            <h2>关于我</h2>
+            <p><i class="fas fa-feather-alt duck-icon"></i> 你好！我是<span class="special-text">VICKY</span>，一位自由插画师，特别喜欢<span class="special-text">小刘鸭</span>这个IP形象！</p>
+            <p>我热爱创作有趣、温暖的插画作品，希望通过我的画笔为世界带来更多欢乐和色彩。</p>
+            <p>在我的创作中，我注重细节和情感表达，喜欢用明亮的色彩和可爱的角色来讲述故事。</p>
+            
+            <!-- 蓝色正方形问号 -->
+            <div class="blue-square" id="blue-square">
+                ?
+            </div>
+            
+            <div class="inspiration-section" id="inspiration">
+                <h3><i class="fas fa-lightbulb"></i> 创作灵感</h3>
+                <p>小刘鸭的可爱形象给了我很多创作灵感。我喜欢将日常生活中的小确幸通过插画表现出来，让每一幅作品都能传递快乐和温暖。</p>
+            </div>
+            
+            <h3>我的技能</h3>
+            <div class="skills-container">
+                <div class="skill-tag"><i class="fas fa-palette"></i> 数字插画</div>
+                <div class="skill-tag"><i class="fas fa-pencil-alt"></i> 角色设计</div>
+                <div class="skill-tag"><i class="fas fa-paint-brush"></i> 水彩绘画</div>
+                <div class="skill-tag"><i class="fas fa-vector-square"></i> 矢量图形</div>
+            </div>
+        </div>
+        
+        <div class="duck-divider" id="divider">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-duck"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        
+        <div class="card" id="contact">
+            <h2>联系我</h2>
+            <p>
+                <i class="fas fa-envelope contact-icon"></i>
+                邮箱:<a href="mailto:neelow.lovely@163.com">neelow.lovely@163.com</a>
+            </p>
+            <p>
+                <i class="fab fa-github contact-icon"></i>
+                Github: <a href="https://github.com/neelow1023" target="_blank">https://github.com/neelow1023</a>
+            </p>
+            
+            <p>如果您想交流关于小刘鸭的喜爱，欢迎联系我！</p>
+            
+            <div class="social-links">
+                <a href="https://github.com/neelow1023" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:neelow.lovely@163.com" title="发送邮件"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="floating-duck" onclick="alert('Quack! 欢迎来到VICKY的主页!')">
+        <i class="fas fa-duck"></i>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 VICKY. 保留所有权利。</p>
+        <p>本页面采用绿色环保设计 <i class="fas fa-leaf"></i></p>
+    </footer>
+
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 头部元素动画
+            setTimeout(() => {
+                document.getElementById('main-title').classList.add('animated');
+            }, 100);
+            
+            setTimeout(() => {
+                document.getElementById('main-tagline').classList.add('animated');
+            }, 300);
+            
+            setTimeout(() => {
+                document.getElementById('main-avatar').classList.add('animated');
+            }, 500);
+            
+            // 滚动动画函数
+            function animateOnScroll() {
+                const cards = document.querySelectorAll('.card');
+                const skills = document.querySelectorAll('.skill-tag');
+                const divider = document.getElementById('divider');
+                const inspiration = document.getElementById('inspiration');
+                const blueSquare = document.getElementById('blue-square');
+                
+                const windowHeight = window.innerHeight;
+                
+                cards.forEach(card => {
+                    const position = card.getBoundingClientRect().top;
+                    
+                    if (position < windowHeight - 100) {
+                        card.classList.add('animated');
+                    }
+                });
+                
+                skills.forEach((skill, index) => {
+                    const position = skill.getBoundingClientRect().top;
+                    
+                    if (position < windowHeight - 100) {
+                        setTimeout(() => {
+                            skill.classList.add('animated');
+                        }, index * 100);
+                    }
+                });
+                
+                if (divider) {
+                    const position = divider.getBoundingClientRect().top;
+                    if (position < windowHeight - 100) {
+                        divider.classList.add('animated');
+                    }
+                }
+                
+                if (inspiration) {
+                    const position = inspiration.getBoundingClientRect().top;
+                    if (position < windowHeight - 100) {
+                        inspiration.classList.add('animated');
+                    }
+                }
+                
+                if (blueSquare) {
+                    const position = blueSquare.getBoundingClientRect().top;
+                    if (position < windowHeight - 100) {
+                        blueSquare.classList.add('animated');
+                    }
+                }
+            }
+            
+            // 初始执行一次
+            setTimeout(animateOnScroll, 500);
+            
+            // 滚动时执行
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // 浮动鸭子的随机移动
+            const duck = document.querySelector('.floating-duck');
+            setInterval(() => {
+                duck.style.right = Math.random() * 20 + 20 + 'px';
+            }, 3000);
+            
+            // 鼠标跟随效果
+            document.addEventListener('mousemove', function(e) {
+                const floatingDuck = document.querySelector('.floating-duck');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                floatingDuck.style.transform = `translate(${x * 10 - 5}px, ${y * 10 - 5}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
